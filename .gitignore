@@ -1,7 +1,46 @@
-node_modules/
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Banco de dados
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+
+# Credenciais
 .env
 .env.*
 !.env.example
+cookies.txt
+
+# Arquivos temporarios
 *.log
 *.bak
-*-cookies.txt
+*.zip
+*.tar.gz
+.DS_Store
+
+# Scripts auxiliares
+adicionar_cadastro_postes.sh
+
+# Node.js
+node_modules/
+
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+.env
+.env.*
+*.log
+*.bak
+*.zip

@@ -1,62 +1,17 @@
-# Lume Recife — Sistema Inteligente de Iluminação Pública	
+# Lume Recife — Flask + SQLite
 
-Projeto acadêmico desenvolvido para a disciplina de Desenvolvimento de Aplicações para Internet — UNINASSAU, semestre 2026.2.
+## Local
+Python 3.10 ou superior. Execute `python3 -m venv .venv`, `source .venv/bin/activate`, `pip install -r requirements.txt`, `python init_db.py`, `python app.py`. Abra http://localhost:3000.
 
-## Objetivo
+## PythonAnywhere
+Envie o ZIP em Files e extraia no Bash com `unzip LumeRecife-PythonAnywhere.zip -d ~/lume-recife-python`. Entre na pasta e execute `python3 -m venv ~/.virtualenvs/lume`, `source ~/.virtualenvs/lume/bin/activate`, `pip install -r requirements.txt`, `python init_db.py`. Em Web, crie aplicação Manual configuration com a mesma versão Python do ambiente virtual. Configure Virtualenv para `/home/SEU_USUARIO/.virtualenvs/lume`. Edite o arquivo WSGI indicado em Web:
 
-Desenvolver um sistema de monitoramento inteligente de iluminação pública, utilizando postes e sensores simulados, permitindo o acompanhamento de informações elétricas, a identificação de anomalias e o gerenciamento de manutenção.
+```python
+import os, sys
+sys.path.insert(0, '/home/SEU_USUARIO/lume-recife-python')
+os.environ['LUME_ORIGIN'] = 'https://SEU_USUARIO.pythonanywhere.com'
+os.environ['LUME_HTTPS'] = '1'
+from app import app as application
+```
 
-## Tecnologias utilizadas
-
-- Node.js 24
-- Express.js
-- MySQL 8.4
-- JavaScript
-- Argon2id para proteção de senhas
-- API REST
-
-## Checkpoint 2 — Back-end e banco de dados
-
-Nesta etapa foram implementados e testados:
-
-- Servidor HTTP utilizando Express.
-- Conexão com banco de dados MySQL.
-- Estrutura inicial com oito tabelas.
-- Cadastro do primeiro gestor.
-- Login e autenticação por sessão.
-- Consulta do gestor autenticado.
-- Logout e invalidação da sessão.
-
-### Endpoints implementados
-
-| Método | Endpoint | Descrição |
-|---|---|---|
-| GET | `/api/health` | Verifica o funcionamento da API |
-| POST | `/api/auth/register` | Cadastra o gestor inicial |
-| POST | `/api/auth/login` | Autentica o gestor |
-| GET | `/api/auth/me` | Consulta o gestor autenticado |
-| POST | `/api/auth/logout` | Encerra a sessão |
-
-### Banco de dados
-
-O banco `lume_recife` possui oito tabelas: `usuarios`, `sessoes`, `postes`, `sensores`, `leituras`, `regras_monitoramento`, `alertas` e `ordens_manutencao`.
-
-O script de criação está em `database/schema.sql`.
-
-## Como executar
-
-É necessário possuir Node.js 20 ou superior e MySQL 8 instalado.
-
-1. Criar o banco de dados utilizando o script `database/schema.sql`.
-2. Entrar na pasta `backend`.
-3. Copiar `.env.example` para `.env` e configurar as credenciais do MySQL.
-4. Executar `npm install`.
-5. Executar `npm run dev`.
-
-A API estará disponível em `http://localhost:3000`, utilizando a configuração padrão.
-
-## Próximas etapas
-
-Implementar os endpoints de postes, recebimento de telemetria, regras de monitoramento, alertas e integração com o front-end.
-
-**Status:** módulo inicial de autenticação e conexão com o banco testados localmente. Os módulos de monitoramento ainda estão em desenvolvimento.
+Substitua SEU_USUARIO pelo nome real. Clique Reload e acesse a URL HTTPS. Não configure mapeamento estático para a pasta do banco. Não publique o arquivo .db nem credenciais. O simulador roda por requisições autenticadas do navegador, no máximo um ciclo por 10 segundos; sem acesso não há simulação. O banco começa com seis postes, 30 sensores e regra padrão; histórico MySQL não foi importado. O cadastro inicial é pelo terminal. Não há limitação de tentativas de login nesta versão; use senha exclusiva e forte. Testes de integração Flask e navegador ainda necessários.
